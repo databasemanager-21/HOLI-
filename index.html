@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कुमाऊँ सेवा समिति आमंत्रण</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #e0ffe0, #ffffff);
+    overflow-x: hidden;
+}
+
+/* Header Section */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+}
+
+.logo {
+    width: 120px;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: bold;
+    color: darkgreen;
+    margin-left: 15px;
+}
+
+/* Content */
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+.description {
+    font-size: 18px;
+    margin-top: 20px;
+    color: #333;
+}
+
+/* Button */
+.invite-btn {
+    margin-top: 30px;
+    padding: 15px 25px;
+    font-size: 18px;
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.invite-btn:hover {
+    background-color: darkgreen;
+}
+
+/* Animation Section */
+.animation {
+    display: none;
+    margin-top: 40px;
+    font-size: 22px;
+    color: red;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Floating Flowers */
+.flower {
+    position: fixed;
+    top: -50px;
+    font-size: 25px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo {
+        width: 100px;
+    }
+
+    .title {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="Image.png" class="logo">
+    <div class="title"> उत्तराखंड कुमाऊँ समाज सेवा समिति<br>वैशाली, गाजियाबाद</div>
+</div>
+
+<div class="container">
+    <div class="description">
+        🌸 आदरणीय  🌸 <br><br>
+        आप सभी उत्तराखंड के इस पावन आयोजन में सपरिवार सादर आमंत्रित हैं।  
+        कृपया नीचे दिए गए बटन पर क्लिक करें और निमंत्रण देखें।
+    </div>
+
+    <button class="invite-btn" onclick="startInvite()">आमंत्रण देखें</button>
+
+    <div class="animation" id="inviteMessage">
+        🎉 होली मिलन समारोह 2026 🎉 <br>
+              Date  रविवार 01/03/2026 <br>
+             दोपहर 2 बजे से होलियारों/और बच्चों द्वारा नगर भ्रमण<br>
+     सायं 6 बजे 8.30 महिलाओं और बच्चों द्वारा होली के कार्यक्रम<br>
+     9:00 से 10  बजे – राधा-कृष्ण झांकियां <br>
+      9:00 बजे – डिनर (महिलाएं एवं बच्चे) <br>
+         10:00 बजे – डिनर (सभी सदस्य) <br>  
+         💐 आइए, मिलकर अपनी संस्कृति, परंपरा और एकता का सुंदर उत्सव मनाएं।
+आपका सहयोग ही हमारी शक्ति है। <br>  
+              रविवार | राम वाटिका पार्क | सेक्टर 2 वैशाली <br>
+        सपरिवार सादर आमंत्रित 🙏
+    </div>
+</div>
+
+<audio id="bgMusic" src="Holi.mp3"></audio>
+
+<script>
+function startInvite() {
+
+    // Show animation text
+    document.getElementById("inviteMessage").style.display = "block";
+
+    // Play music (No autoplay block because it's inside click event)
+    var music = document.getElementById("bgMusic");
+    music.play();
+
+    // Create falling flowers
+    for (let i = 0; i < 20; i++) {
+        let flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerHTML = "🌸";
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(flower);
+    }
+}
+</script>
+
+</body>
+</html>
